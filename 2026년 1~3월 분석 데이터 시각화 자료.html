@@ -1,0 +1,284 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.db{padding:0.5rem 0 2rem}
+.sec-title{font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:.5px solid var(--color-border-tertiary)}
+.sec{margin-bottom:2.5rem}
+.chart-box{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.chart-lbl{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:2px}
+.chart-sub{font-size:11px;color:var(--color-text-tertiary);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.mc-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.mc-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.mc-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:var(--color-text-secondary)}
+.leg-i{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.top3-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.tag{font-size:10px;font-weight:500;padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.t-hdr{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px}
+.br{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.rb{font-size:10px;font-weight:500;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.r1{background:#FAC775;color:#633806}.r2{background:#D3D1C7;color:#444441}.r3{background:#F5C4B3;color:#712B13}
+.bl{font-size:11px;color:var(--color-text-primary);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw{width:70px;height:7px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;flex-shrink:0}
+.bf{height:100%;border-radius:4px}
+.bc{font-size:11px;font-weight:500;color:var(--color-text-primary);min-width:22px;text-align:right}
+.sec-note{font-size:11px;color:var(--color-text-tertiary);margin-top:-8px;margin-bottom:12px}
+</style>
+
+<div class="db">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">2026년 1~3월 VOC 인입 분석 대시보드</h2>
+
+<!-- 월별 인입 총계 -->
+<div class="sec">
+  <div class="sec-title">월별 채팅 인입 현황</div>
+  <div class="grid3" style="margin-bottom:14px">
+    <div class="mc"><div class="mc-lbl">1월 총 인입</div><div class="mc-val">264</div><div class="mc-sub">선생님 117 · 보호자 147</div></div>
+    <div class="mc"><div class="mc-lbl">2월 총 인입</div><div class="mc-val">334</div><div class="mc-sub">선생님 205 · 보호자 129</div></div>
+    <div class="mc"><div class="mc-lbl">3월 총 인입</div><div class="mc-val">658</div><div class="mc-sub">선생님 434 · 보호자 224</div></div>
+  </div>
+  <div class="chart-box">
+    <div class="chart-lbl">월별 채팅 인입량 (선생님 / 보호자)</div>
+    <div style="position:relative;height:200px;margin-top:8px"><canvas id="c0" role="img" aria-label="1~3월 월별 인입 추이"></canvas></div>
+    <div class="leg">
+      <div class="leg-i"><div class="dot" style="background:#3266ad"></div>선생님</div>
+      <div class="leg-i"><div class="dot" style="background:#73726c"></div>보호자</div>
+    </div>
+  </div>
+</div>
+
+<!-- 상황별 인입 TOP3 — 1/2/3월 각각 -->
+<div class="sec">
+  <div class="sec-title">상황별 인입 카테고리 TOP3</div>
+  <p class="sec-note">도입 과정 · 준비 과정 · 운영 중 각각 월별 TOP3</p>
+
+  <!-- 도입 과정 -->
+  <div style="margin-bottom:16px">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">도입 과정</div>
+    <div class="grid3">
+      <div class="top3-card">
+        <span class="tag" style="background:#E6F1FB;color:#185FA5">1월</span>
+        <div class="t-hdr">도입 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">온라인교육</div><div class="bw"><div class="bf" style="width:100%;background:#3266ad"></div></div><div class="bc">11</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">기관코드</div><div class="bw"><div class="bf" style="width:64%;background:#3266ad"></div></div><div class="bc">7</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">회원가입</div><div class="bw"><div class="bf" style="width:36%;background:#3266ad"></div></div><div class="bc">4</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#E6F1FB;color:#185FA5">2월</span>
+        <div class="t-hdr">도입 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">온라인교육</div><div class="bw"><div class="bf" style="width:100%;background:#3266ad"></div></div><div class="bc">29</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">회원가입</div><div class="bw"><div class="bf" style="width:38%;background:#3266ad"></div></div><div class="bc">11</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">기관코드</div><div class="bw"><div class="bf" style="width:24%;background:#3266ad"></div></div><div class="bc">7</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#E6F1FB;color:#185FA5">3월</span>
+        <div class="t-hdr">도입 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">온라인교육</div><div class="bw"><div class="bf" style="width:100%;background:#3266ad"></div></div><div class="bc">28</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">회원가입</div><div class="bw"><div class="bf" style="width:29%;background:#3266ad"></div></div><div class="bc">8</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">서비스도입</div><div class="bw"><div class="bf" style="width:21%;background:#3266ad"></div></div><div class="bc">6</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 준비 과정 -->
+  <div style="margin-bottom:16px">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">준비 과정</div>
+    <div class="grid3">
+      <div class="top3-card">
+        <span class="tag" style="background:#E1F5EE;color:#0F6E56">1월</span>
+        <div class="t-hdr">준비 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">리포트발행</div><div class="bw"><div class="bf" style="width:100%;background:#1D9E75"></div></div><div class="bc">4</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">가정통신문</div><div class="bw"><div class="bf" style="width:25%;background:#1D9E75"></div></div><div class="bc">1</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">원아등록</div><div class="bw"><div class="bf" style="width:25%;background:#1D9E75"></div></div><div class="bc">1</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#E1F5EE;color:#0F6E56">2월</span>
+        <div class="t-hdr">준비 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">가정통신문</div><div class="bw"><div class="bf" style="width:100%;background:#1D9E75"></div></div><div class="bc">16</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">원아등록</div><div class="bw"><div class="bf" style="width:50%;background:#1D9E75"></div></div><div class="bc">8</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">식단표등록</div><div class="bw"><div class="bf" style="width:31%;background:#1D9E75"></div></div><div class="bc">5</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#E1F5EE;color:#0F6E56">3월</span>
+        <div class="t-hdr">준비 과정 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">원아등록</div><div class="bw"><div class="bf" style="width:100%;background:#1D9E75"></div></div><div class="bc">17</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">가정통신문</div><div class="bw"><div class="bf" style="width:94%;background:#1D9E75"></div></div><div class="bc">16</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">식단표등록</div><div class="bw"><div class="bf" style="width:94%;background:#1D9E75"></div></div><div class="bc">16</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 운영 중 -->
+  <div>
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">운영 중</div>
+    <div class="grid3">
+      <div class="top3-card">
+        <span class="tag" style="background:#FAECE7;color:#993C1D">1월</span>
+        <div class="t-hdr">운영 중 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">식단표등록</div><div class="bw"><div class="bf" style="width:100%;background:#D85A30"></div></div><div class="bc">15</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">리포트</div><div class="bw"><div class="bf" style="width:67%;background:#D85A30"></div></div><div class="bc">10</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">기관코드</div><div class="bw"><div class="bf" style="width:27%;background:#D85A30"></div></div><div class="bc">4</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#FAECE7;color:#993C1D">2월</span>
+        <div class="t-hdr">운영 중 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">회원가입</div><div class="bw"><div class="bf" style="width:100%;background:#D85A30"></div></div><div class="bc">20</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">기관코드</div><div class="bw"><div class="bf" style="width:60%;background:#D85A30"></div></div><div class="bc">12</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">원아등록</div><div class="bw"><div class="bf" style="width:45%;background:#D85A30"></div></div><div class="bc">9</div></div>
+      </div>
+      <div class="top3-card">
+        <span class="tag" style="background:#FAECE7;color:#993C1D">3월</span>
+        <div class="t-hdr">운영 중 TOP3</div>
+        <div class="br"><div class="rb r1">1</div><div class="bl">회원가입</div><div class="bw"><div class="bf" style="width:100%;background:#D85A30"></div></div><div class="bc">61</div></div>
+        <div class="br"><div class="rb r2">2</div><div class="bl">기관코드</div><div class="bw"><div class="bf" style="width:71%;background:#D85A30"></div></div><div class="bc">43</div></div>
+        <div class="br"><div class="rb r3">3</div><div class="bl">원아등록</div><div class="bw"><div class="bf" style="width:64%;background:#D85A30"></div></div><div class="bc">39</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 하드웨어 TOP3 — 3개월 -->
+<div class="sec">
+  <div class="sec-title">하드웨어 관련 인입 카테고리 TOP3</div>
+  <div class="grid3">
+    <div class="top3-card">
+      <span class="tag" style="background:#FAEEDA;color:#854F0B">1월</span>
+      <div class="t-hdr">하드웨어 TOP3</div>
+      <div class="br"><div class="rb r1">1</div><div class="bl">사진잘림</div><div class="bw"><div class="bf" style="width:100%;background:#BA7517"></div></div><div class="bc">4</div></div>
+      <div class="br"><div class="rb r2">2</div><div class="bl">전원</div><div class="bw"><div class="bf" style="width:75%;background:#BA7517"></div></div><div class="bc">3</div></div>
+      <div class="br"><div class="rb r3">3</div><div class="bl">충전 / 촬영</div><div class="bw"><div class="bf" style="width:25%;background:#BA7517"></div></div><div class="bc">1</div></div>
+    </div>
+    <div class="top3-card">
+      <span class="tag" style="background:#FAEEDA;color:#854F0B">2월</span>
+      <div class="t-hdr">하드웨어 TOP3</div>
+      <div class="br"><div class="rb r1">1</div><div class="bl">사진잘림</div><div class="bw"><div class="bf" style="width:100%;background:#BA7517"></div></div><div class="bc">6</div></div>
+      <div class="br"><div class="rb r2">2</div><div class="bl">전원</div><div class="bw"><div class="bf" style="width:33%;background:#BA7517"></div></div><div class="bc">2</div></div>
+      <div class="br"><div class="rb r3">3</div><div class="bl">기타 / 촬영</div><div class="bw"><div class="bf" style="width:17%;background:#BA7517"></div></div><div class="bc">1</div></div>
+    </div>
+    <div class="top3-card">
+      <span class="tag" style="background:#FAEEDA;color:#854F0B">3월</span>
+      <div class="t-hdr">하드웨어 TOP3</div>
+      <div class="br"><div class="rb r1">1</div><div class="bl">사진잘림</div><div class="bw"><div class="bf" style="width:100%;background:#BA7517"></div></div><div class="bc">6</div></div>
+      <div class="br"><div class="rb r2">2</div><div class="bl">전원</div><div class="bw"><div class="bf" style="width:67%;background:#BA7517"></div></div><div class="bc">4</div></div>
+      <div class="br"><div class="rb r3">3</div><div class="bl">충전</div><div class="bw"><div class="bf" style="width:17%;background:#BA7517"></div></div><div class="bc">1</div></div>
+    </div>
+  </div>
+  <!-- 하드웨어 추이 차트 -->
+  <div class="chart-box" style="margin-top:14px">
+    <div class="chart-lbl">하드웨어 카테고리별 월별 추이</div>
+    <div style="position:relative;height:160px;margin-top:8px"><canvas id="c1" role="img" aria-label="하드웨어 월별 추이 차트"></canvas></div>
+    <div class="leg">
+      <div class="leg-i"><div class="dot" style="background:#BA7517"></div>사진잘림</div>
+      <div class="leg-i"><div class="dot" style="background:#888780"></div>전원</div>
+      <div class="leg-i"><div class="dot" style="background:#D3D1C7"></div>충전</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1~3월 합산 TOP5 -->
+<div class="sec">
+  <div class="sec-title">1~3월 합산 전체 TOP5 카테고리</div>
+  <div class="grid2">
+    <div class="chart-box">
+      <div class="chart-lbl">문의 유형 TOP5 총합</div>
+      <div class="chart-sub">2026년 1~3월 누적 합산</div>
+      <div style="position:relative;height:220px"><canvas id="c2" role="img" aria-label="TOP5 카테고리 누적 합산 차트"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-lbl">TOP5 카테고리 월별 추이</div>
+      <div class="chart-sub">1월 → 2월 → 3월 흐름</div>
+      <div style="position:relative;height:220px"><canvas id="c3" role="img" aria-label="TOP5 카테고리 월별 추이 라인 차트"></canvas></div>
+      <div class="leg" style="flex-wrap:wrap;gap:8px">
+        <div class="leg-i"><div class="dot" style="background:#D85A30"></div>운영>회원가입</div>
+        <div class="leg-i"><div class="dot" style="background:#3266ad"></div>도입>온라인교육</div>
+        <div class="leg-i"><div class="dot" style="background:#7F77DD"></div>운영>기관코드</div>
+        <div class="leg-i"><div class="dot" style="background:#1D9E75"></div>운영>원아등록</div>
+        <div class="leg-i"><div class="dot" style="background:#BA7517"></div>운영>식단표등록</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months = ['1월','2월','3월'];
+Chart.defaults.font.size = 11;
+
+new Chart(document.getElementById('c0'),{
+  type:'bar',
+  data:{
+    labels:months,
+    datasets:[
+      {label:'선생님',data:[117,205,434],backgroundColor:'#3266ad',borderRadius:4,borderSkipped:false},
+      {label:'보호자',data:[147,129,224],backgroundColor:'#73726c',borderRadius:4,borderSkipped:false}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:false}},y:{stacked:true,grid:{color:'rgba(128,128,128,.1)'}}}}
+});
+
+new Chart(document.getElementById('c1'),{
+  type:'line',
+  data:{
+    labels:months,
+    datasets:[
+      {label:'사진잘림',data:[4,6,6],borderColor:'#BA7517',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2},
+      {label:'전원',data:[3,2,4],borderColor:'#888780',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,borderDash:[4,2]},
+      {label:'충전',data:[1,0,1],borderColor:'#D3D1C7',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,borderDash:[2,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{autoSkip:false}},y:{grid:{color:'rgba(128,128,128,.1)'},ticks:{stepSize:1}}}}
+});
+
+new Chart(document.getElementById('c2'),{
+  type:'bar',
+  data:{
+    labels:['운영>회원가입','도입>온라인교육','운영>기관코드','운영>원아등록','운영>식단표등록'],
+    datasets:[{
+      label:'합산',
+      data:[83,68,59,52,42],
+      backgroundColor:['#D85A30','#3266ad','#7F77DD','#1D9E75','#BA7517'],
+      borderRadius:4,
+      borderSkipped:false
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>i.raw+'건'}}},
+    scales:{
+      x:{grid:{color:'rgba(128,128,128,.1)'},ticks:{autoSkip:false}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}
+    }
+  }
+});
+
+new Chart(document.getElementById('c3'),{
+  type:'line',
+  data:{
+    labels:months,
+    datasets:[
+      {label:'운영>회원가입',data:[2,20,61],borderColor:'#D85A30',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2},
+      {label:'도입>온라인교육',data:[11,29,28],borderColor:'#3266ad',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,borderDash:[5,2]},
+      {label:'운영>기관코드',data:[4,12,43],borderColor:'#7F77DD',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,borderDash:[3,3]},
+      {label:'운영>원아등록',data:[4,9,39],borderColor:'#1D9E75',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2,borderDash:[2,4]},
+      {label:'운영>식단표등록',data:[15,8,19],borderColor:'#BA7517',backgroundColor:'transparent',pointRadius:5,tension:.3,borderWidth:2}
+    ]
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{display:false},ticks:{autoSkip:false}},
+      y:{grid:{color:'rgba(128,128,128,.1)'}}
+    }
+  }
+});
+</script>
